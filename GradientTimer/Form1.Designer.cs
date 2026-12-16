@@ -1,4 +1,4 @@
-﻿namespace _15min_timer
+﻿namespace GradientTimer
 {
     partial class Form1
     {
@@ -30,14 +30,9 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            timer1 = new System.Windows.Forms.Timer(components);
             DisplayLabel = new Label();
+            timer1 = new System.Windows.Forms.Timer(components);
             SuspendLayout();
-            // 
-            // timer1
-            // 
-            timer1.Interval = 200;
-            timer1.Tick += timer1_Tick;
             // 
             // DisplayLabel
             // 
@@ -47,9 +42,14 @@
             DisplayLabel.Name = "DisplayLabel";
             DisplayLabel.Size = new Size(334, 103);
             DisplayLabel.TabIndex = 0;
-            DisplayLabel.Text = "15:00";
+            DisplayLabel.Text = "10:00";
             DisplayLabel.TextAlign = ContentAlignment.MiddleCenter;
             DisplayLabel.Click += DisplayLabel_Click;
+            // 
+            // timer1
+            // 
+            timer1.Interval = 200;
+            timer1.Tick += timer1_Tick;
             // 
             // Form1
             // 
@@ -70,7 +70,7 @@
 
         #endregion
 
-        private System.Windows.Forms.Timer timer1;
         private Label DisplayLabel;
+        private System.Windows.Forms.Timer timer1;
     }
 }

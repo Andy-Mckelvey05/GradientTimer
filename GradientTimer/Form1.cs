@@ -1,14 +1,13 @@
 using System.Media;
-using System.Windows.Forms;
 
-namespace _15min_timer
+namespace GradientTimer
 {
     public partial class Form1 : Form
     {
         private DateTime targetTime;
         private DateTime pauseTime;
         private DateTime startTime;
-        private readonly double totalSeconds = 15 * 60;
+        private readonly double totalSeconds = 10 * 60;
 
         public Form1()
         {
@@ -16,7 +15,7 @@ namespace _15min_timer
             this.BackColor = Color.FromArgb(0, 255, 0);
 
             startTime = DateTime.Now;
-            targetTime = startTime.AddMinutes(15);
+            targetTime = startTime.AddMinutes(10);
 
             timer1.Start();
         }

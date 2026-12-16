@@ -2,16 +2,15 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
-    <RootNamespace>_15min_timer</RootNamespace>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationIcon>15min Timer.ico</ApplicationIcon>
+    <ApplicationIcon>GradientTimer.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="15min Timer.ico" />
+    <Content Include="GradientTimer.ico" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,4 +1,4 @@
-namespace _15min_timer
+namespace GradientTimer
 {
     internal static class Program
     {
