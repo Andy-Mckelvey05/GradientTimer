@@ -7,17 +7,46 @@ namespace GradientTimer
         private DateTime targetTime;
         private DateTime pauseTime;
         private DateTime startTime;
-        private readonly double totalSeconds = 10 * 60;
+        private double totalSeconds;
 
         public Form1()
         {
             InitializeComponent();
             this.BackColor = Color.FromArgb(0, 255, 0);
 
+            totalSeconds = LoadDuration();
+            DisplayLabel.Text = TimeSpan.FromSeconds(totalSeconds).ToString(@"mm\:ss");
+
             startTime = DateTime.Now;
-            targetTime = startTime.AddMinutes(10);
+            targetTime = startTime.AddSeconds(totalSeconds);
 
             timer1.Start();
+        }
+
+        private static double LoadDuration()
+        {
+            int min = 10;
+            int sec = 0;
+
+            string path = Path.Combine(AppContext.BaseDirectory, "timer.txt");
+
+            if (File.Exists(path))
+            {
+                foreach (string line in File.ReadAllLines(path))
+                {
+                    string[] parts = line.Split('=', 2);
+                    if (parts.Length != 2) continue;
+
+                    string key = parts[0].Trim().ToLower();
+                    if (!int.TryParse(parts[1].Trim(), out int value)) continue;
+
+                    if (key == "min") min = value;
+                    else if (key == "sec") sec = value;
+                }
+            }
+
+            int total = min * 60 + sec;
+            return total > 0 ? total : 600;
         }
 
         private void timer1_Tick(object sender, EventArgs e)
@@ -35,7 +64,7 @@ namespace GradientTimer
                 return;
             }
 
-            DisplayLabel.Text = $"{remaining.Minutes:D2}:{remaining.Seconds:D2}";
+            DisplayLabel.Text = $"{(int)remaining.TotalMinutes:D2}:{remaining.Seconds:D2}";
 
             double elapsed = (DateTime.Now - startTime).TotalSeconds;
             double progress = elapsed / totalSeconds;
@@ -60,6 +89,7 @@ namespace GradientTimer
             {
                 TimeSpan pauseSpan = DateTime.Now - pauseTime;
                 targetTime += pauseSpan;
+                startTime += pauseSpan;
 
                 timer1.Start();
             }
